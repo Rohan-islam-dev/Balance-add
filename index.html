@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input field</title>
+</head>
+<body>
+    <div>
+        <p>Total Balance : $ <span id="money">49999</span></p>
+        
+    </div>
+    <div>
+        <form >
+            <input id="add-amount" type="text">
+            
+            <button id="add-money-btn">add money</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('add-money-btn').addEventListener('click',function(e){
+            e.preventDefault();
+            const addMoney = parseInt(document.getElementById('add-amount').value);
+            
+            const balance = parseInt(document.getElementById('money').innerText);
+            
+            const totalBalance = balance + addMoney;
+
+            document.getElementById('money').innerText = totalBalance
+        
+        })
+    </script>
+</body>
+</html>
